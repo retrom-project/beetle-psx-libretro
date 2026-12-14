@@ -3114,11 +3114,10 @@ bool retro_load_game_special(unsigned, const struct retro_game_info *, size_t)
    return false;
 }
 
-#ifdef EMSCRIPTEN
-static bool cdimagecache = true;
-#else
+// Keep CD image precaching disabled under Emscripten so on-demand HTTP Range
+// Content I/O streams CHD/PBP/BIN sectors lazily instead of reading the entire
+// disc into RAM via chd_precache() at startup.
 static bool cdimagecache = false;
-#endif
 
 static bool boot = true;
 
